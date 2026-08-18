@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TSO Edu — Writing Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/edu/static/style.css">
+<link rel="icon" href="/edu/edu-logo.png">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="mark"><img src="/edu/edu-logo.png" alt="TSO Edu logo"></span>
+    <div class="brand-text"><b>TSO Edu</b><small>Writing Coach · Offline &amp; private</small></div>
+  </div>
+  <a href="/" id="backToJobBoard" class="back-to-jobboard">← Back to Job Board</a>
+  <div class="status" id="status"><span class="dot"></span> Database ready</div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">RULE-BASED · CEFR-CALIBRATED</span>
+      <h1>Write it.<br>Measure it. <em>Level up.</em></h1>
+      <p>Deterministic language checking against an offline reference database — automatic essay-type detection, a CEFR-style level estimate, and click-to-fix corrections. No cloud, no model download.</p>
+    </div>
+    <div class="hero-ruler" aria-hidden="true">
+      <div class="ruler-track">
+        <div class="ruler-marker" id="heroMarker" style="left:0%"><span id="heroMarkerLabel">—</span></div>
+      </div>
+      <div class="ruler-ticks">
+        <span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-strip">
+    <div class="feature-card">
+      <span class="feature-icon">⚡</span>
+      <h3>No prompt crafting</h3>
+      <p>The evaluation framework is already built into the interface — open the editor and analyze, instead of writing a multi-step prompt to get detailed feedback.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🧩</span>
+      <h3>Multi-step audit, not one pass</h3>
+      <p>Thesis strength, evidence relevance and logic continuity are checked in separate, isolated passes — not one single-shot generation that can gloss over weak spots.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🗂️</span>
+      <h3>A workspace, not a wall of text</h3>
+      <p>A synchronized 3-column layout maps the audit, the underlined feedback, and micro-edits directly to the line in your essay they refer to.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🎯</span>
+      <h3>Calibrated to real rubrics</h3>
+      <p>Scores are predicted against the standard you choose — AP Literature, IELTS Academic, or a generic syllabus rubric — instead of vague praise.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">✍️</span>
+      <h3>Micro-edits, not ghostwriting</h3>
+      <p>You get flagged fallacies and click-to-apply line edits, never a full rewrite — so the voice and authorship stay yours.</p>
+    </div>
+  </section>
+
+  <section class="editor-card">
+    <div class="toolbar">
+      <button id="newBtn">＋ New</button><button id="clearBtn">Clear</button>
+      <label class="title-input">Essay title/topic
+        <input id="essayTitle" type="text" placeholder="e.g. The impact of technology on education" autocomplete="off">
+      </label>
+      <label class="rubric-input">Grading standard
+        <select id="rubricSelect">
+          <option value="general">General CEFR band</option>
+          <option value="ap_lit">AP Literature &amp; Composition (1–9)</option>
+          <option value="ielts_academic">IELTS Academic Writing Task 2 (Band 0–9)</option>
+          <option value="custom">Custom syllabus rubric (A–F)</option>
+        </select>
+      </label>
+      <button id="analyzeBtn" class="primary">Analyze writing (2 TSO coins)</button>
+      <span class="hint" id="coinBalanceHint"></span>
+      <span class="hint" id="detectedTypeHint">Essay type is detected automatically from your writing.</span>
+    </div>
+    <div class="editor-wrap"><div id="highlightLayer" aria-hidden="true"></div><textarea id="editor" spellcheck="true" placeholder="Paste or write your paragraph here…"></textarea></div>
+    <div class="legend"><span><i class="u grammar"></i> Grammar</span><span><i class="u vocabulary"></i> Vocabulary</span><span><i class="u accuracy"></i> Accuracy</span><span><i class="u coherence"></i> Coherence</span><span class="legend-hint">Click Analyze to refresh highlights · Click a correction or repeated word to improve it</span></div>
+    <div class="bottom"><span id="liveStats">0 words · 0 sentences · 0 characters</span><span>Local analysis engine</span></div>
+  </section>
+
+  <section class="dashboard">
+    <div class="score-main">
+      <div class="level-chip" id="levelChip">A1</div>
+      <div class="dial" id="dial"><svg viewBox="0 0 120 120"><circle class="dial-track" cx="60" cy="60" r="52"></circle><circle class="dial-fill" id="dialFill" cx="60" cy="60" r="52"></circle></svg><span id="overall">0</span><small>/100</small></div>
+      <h2>Current writing level</h2>
+      <p id="levelText">Analyze your writing to estimate your CEFR-style level.</p>
+      <div class="rubric-score empty" id="rubricScore">Choose a grading standard above and analyze to see a calibrated score prediction.</div>
+    </div>
+    <div class="scores" id="scores"></div>
+    <div class="method-note"><b>How the level is estimated</b><p>Grammar accuracy 20% · grammar complexity 15% · vocabulary range 15% · vocabulary precision 10% · cohesion 10% · coherence 10% · task relevance 10% · sentence variety 5% · development 5%. A core-skill ceiling prevents advanced vocabulary from hiding weak grammar or accuracy.</p></div>
+  </section>
+
+  <section class="progress-panel">
+    <div><span class="eyebrow">NEXT TARGET</span><h3>Stretch toward <strong id="targetLevel">B2</strong></h3><p id="targetText">Suggestions are intentionally above your current estimated level.</p></div>
+    <div class="path"><span>A1</span><b>→</b><span>A2</span><b>→</b><span>B1</span><b>→</b><span>B2</span><b>→</b><span>C1</span><b>→</b><span>C2</span></div>
+  </section>
+
+  <section class="grid audit-grid">
+    <div class="panel"><div class="panel-title"><h3>Multi-step audit</h3><span>Thesis · evidence · logic · structure</span></div><div id="auditPipeline" class="audit-pipeline empty">Enter an essay title/topic and analyze your writing.</div></div>
+    <div class="panel"><div class="panel-title"><h3>Underlined feedback</h3><span>Linked to the line it flags</span></div><div id="issues" class="list empty">No analysis yet.</div></div>
+    <div class="panel"><div class="panel-title"><h3>Micro-edits, not rewrites</h3><span>Good · Better · Best — click to apply</span></div><div id="suggestions" class="list empty">Suggestions will appear here.</div></div>
+  </section>
+
+  <section class="grid lower">
+    <div class="panel"><div class="panel-title"><h3>Paragraph feedback</h3><span>Writing coaching</span></div><div id="paragraphFeedback" class="feedback empty">Write a paragraph and analyze it to receive feedback.</div></div>
+    <div class="panel"><div class="panel-title"><h3>Linking words</h3><span id="linkLevel">Target level</span></div><div id="linkingWords" class="links empty">Examples will appear here.</div><div class="tipbox">Use a linker only when it accurately expresses the relationship between ideas.</div></div>
+  </section>
+
+  <section class="panel idea-map-panel">
+    <div class="panel-title">
+      <h3>Idea Map</h3>
+      <span>Architecture sketch of your essay's structure · Free · Offline · Auto-generated on Analyze</span>
+    </div>
+    <div class="idea-map-toolbar">
+      <button id="ideaMapBtn" class="primary">Refresh idea map</button>
+      <label class="sketch-toggle"><input type="checkbox" id="sketchToggle" checked> Include artistic sketch layer</label>
+      <button id="ideaMapDownloadSvg" class="secondary" disabled>Download SVG</button>
+      <button id="ideaMapDownloadJpg" class="secondary" disabled>Save as JPEG</button>
+      <span class="hint" id="ideaMapHint">Generated automatically when you click Analyze. No AI call, no coins.</span>
+    </div>
+    <div id="ideaMapCanvas" class="idea-map-canvas empty">Write an essay, then click Analyze — the idea map appears here automatically.</div>
+  </section>
+
+  <section class="panel stats"><div class="panel-title"><h3>Writing statistics</h3><span>Live analysis</span></div><div id="stats" class="statgrid"></div></section>
+
+  <div class="repeat-popover hidden" id="repeatPopover">
+    <div class="repeat-head"><b>Repeated word</b><button type="button" id="repeatClose" aria-label="Close">×</button></div>
+    <div class="repeat-body"><div id="repeatWordInfo"></div><div class="repeat-choices" id="repeatChoices"></div></div>
+  </div>
+</main>
+<script src="/edu/static/app.js"></script>
+</body></html>
